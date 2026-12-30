@@ -2,12 +2,14 @@
     "data": [
         {
             "app_name": "Hack Flix",
-            "app_size": "90.00 MB",
-            "occasion_banner" : "",
-            "latest_version_code": 36.0,
-            "latest_version": "1.0.8",
-            "latest_version_src": "https://github.com/yogesh-hacker/yogesh-hacker/releases/download/v1.0.8/Hack_Flix_v1.0.8_Official.apk",
-            "last_updated_date": "20 November 2026"
+            "app_size": "101.00 MB",
+            "occasion_banner": "",
+            "latest_version_code": 37,
+            "latest_version": "1.1.0",
+            "latest_version_src": "https://github.com/yogesh-hacker/yogesh-hacker/releases/download/v1.1.0/Hack_Flix_v1.1.0_Official.apk",
+            "last_updated_date": "30 December 2026",
+            "force_update": false,
+            "changelog": "• Complete app redesign with a brand-new icon & new categories\n• Optimized homepage loading & added smooth scroll behavior\n• Redesigned video player with Standard, Enhanced & Cinema modes\n• Added 2 new servers (including Nexus with multi-audio support)\n• Built-in Cloudflare DoH to bypass ISP blocks & boost speed\n• New in-app self-updater with live progress & custom crash page\n• Fixed quality selection, search UI clutter & day/night glitches\n• Fixed SSL errors, server-switch freezes & random crashes"
         }
     ]
 }
