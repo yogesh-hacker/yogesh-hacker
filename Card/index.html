@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+
+<title>New Year 2027 | Peerless Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+:root {
+  --navy: #071426;
+  --navy2: #0c203b;
+  --gold: #e6c78b;
+  --silver: #dce5f0;
+  --white: #f8f7f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 35px 15px 55px;
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+
+  background:
+    radial-gradient(ellipse at 50% 0%, #19385c 0%, transparent 55%),
+    linear-gradient(145deg,#050d1a,#09172b 60%,#050b15);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.brand {
+  font-family: 'Cinzel',serif;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 6px;
+  margin-bottom: 15px;
+}
+
+header h1 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(38px,7vw,65px);
+  font-weight: 500;
+  margin: 0;
+  color: white;
+}
+
+header p {
+  color: #aab8ca;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.container {
+  width: min(100%,850px);
+  margin: auto;
+}
+
+.controls {
+  background: linear-gradient(145deg,#10233c,#09172a);
+  border: 1px solid #b6cce32c;
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 15px 45px #0005;
+}
+
+.controls h3 {
+  font-family: 'Cinzel',serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin: 0 0 18px;
+}
+
+.modes {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.mode {
+  flex: 1;
+  padding: 13px 8px;
+  border: 1px solid #9db5d333;
+  background: #091426;
+  color: #aebed1;
+  border-radius: 9px;
+  font-size: 12px;
+  transition: .25s;
+}
+
+.mode.active {
+  color: #071426;
+  background: linear-gradient(110deg,#b6c9df,#f2e2bd);
+  border-color: var(--gold);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  color: #aebed1;
+  font-size: 11px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  background: #071426;
+  color: white;
+  border: 1px solid #b6cce333;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+input:focus {
+  border-color: var(--gold);
+}
+
+.export {
+  width: 100%;
+  margin-top: 18px;
+  padding: 15px;
+  background: linear-gradient(110deg,#b9cce1,#f0d9a9,#b9cce1);
+  border: 0;
+  border-radius: 9px;
+  color: #071426;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* CARD */
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  min-height: 690px;
+  margin: auto;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  padding: 65px 30px;
+
+  background:
+    radial-gradient(ellipse at 50% 40%,#173c63 0%,transparent 60%),
+    radial-gradient(ellipse at 50% 100%,#102a49,transparent 65%),
+    linear-gradient(145deg,#061326,#0b1d36 50%,#061326);
+
+  border: 1px solid #d9c28b88;
+  box-shadow: 0 25px 80px #0008;
+}
+
+.card.special {
+  background:
+    radial-gradient(ellipse at 50% 35%,#27476b 0%,transparent 65%),
+    linear-gradient(145deg,#07152c,#102b4a 55%,#071426);
+}
+
+.frame {
+  position: absolute;
+  inset: 13px;
+  border: 1px solid #d9c28b88;
+  pointer-events: none;
+}
+
+.frame::before,
+.frame::after {
+  content: '✧';
+  position: absolute;
+  color: var(--gold);
+  font-size: 22px;
+  background: #0b1d36;
+  padding: 0 8px;
+}
+
+.frame::before {
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.frame::after {
+  bottom: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.corner {
+  position: absolute;
+  color: var(--gold);
+  font-size: 20px;
+}
+
+.tl { top: 22px; left: 25px; }
+.tr { top: 22px; right: 25px; }
+.bl { bottom: 22px; left: 25px; }
+.br { bottom: 22px; right: 25px; }
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.top-decoration {
+  color: var(--gold);
+  font-size: 20px;
+  letter-spacing: 12px;
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-family: 'Cinzel',serif;
+  font-size: 11px;
+  letter-spacing: 6px;
+}
+
+.card h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-weight: 500;
+  font-size: clamp(45px,9vw,75px);
+  line-height: .95;
+  margin: 30px 0 5px;
+  color: #f5f2e9;
+}
+
+.year {
+  font-family: 'Cinzel',serif;
+  font-weight: 400;
+  font-size: clamp(55px,12vw,95px);
+  letter-spacing: 9px;
+  line-height: 1.2;
+
+  background: linear-gradient(110deg,#b8cce0,#fff0c8,#b8cce0);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.line {
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin: 30px auto;
+}
+
+.to {
+  font-family: 'Montserrat',sans-serif;
+  color: #b9c8dc;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 13px;
+}
+
+.recipient {
+  font-family: 'Great Vibes',cursive;
+  font-size: clamp(36px,8vw,54px);
+  color: #f0d8a6;
+  margin-bottom: 22px;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 21px;
+  line-height: 1.6;
+  color: #dbe4ef;
+  max-width: 390px;
+  margin: auto;
+}
+
+.wishes {
+  font-family: 'Cinzel',serif;
+  color: #e7ca91;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 30px;
+}
+
+.from {
+  color: #aebfd3;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 32px;
+  text-transform: uppercase;
+}
+
+.signature {
+  font-family: 'Great Vibes',cursive;
+  font-size: 36px;
+  color: #f0d8a6;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.bottom-decoration {
+  color: var(--gold);
+  margin-top: 28px;
+  font-size: 18px;
+  letter-spacing: 10px;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  color: #f6dca7;
+  animation: glow 3s infinite ease-in-out;
+}
+
+@keyframes glow {
+  0%,100% { opacity:.2; transform:scale(.7); }
+  50% { opacity:1; transform:scale(1.3); }
+}
+
+.footer {
+  text-align: center;
+  margin-top: 22px;
+  color: #8398b1;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+@media(max-width:600px) {
+  body { padding: 25px 12px 40px; }
+
+  .fields { grid-template-columns: 1fr; }
+
+  .card {
+    min-height: 600px;
+    padding: 55px 25px;
+  }
+
+  .message { font-size: 19px; }
+
+  .top-decoration { margin-bottom: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">✦ PEERLESS STUDIO ✦</div>
+  <h1>New Year <span style="color:#e6c78b">2027</span></h1>
+  <p>A NEW CHAPTER · A BEAUTIFUL BEGINNING</p>
+</header>
+
+<main class="container">
+
+<section class="controls">
+  <h3>PERSONALIZE YOUR GREETING</h3>
+
+  <div class="modes">
+    <button class="mode active" id="normalBtn" onclick="setMode('normal')">
+      ✧ Normal
+    </button>
+    <button class="mode" id="specialBtn" onclick="setMode('special')">
+      ♡ Special
+    </button>
+  </div>
+
+  <div class="fields">
+    <div>
+      <label>Recipient's name</label>
+      <input id="recipient" value="Everyone" oninput="updateCard()">
+    </div>
+
+    <div>
+      <label>Your name / Signature</label>
+      <input id="sender" value="Peerless / Yogesh" oninput="updateCard()">
+    </div>
+  </div>
+
+  <button class="export" onclick="downloadCard()">
+    ✧ DOWNLOAD PREMIUM CARD ✧
+  </button>
+</section>
+
+<div class="card" id="card">
+
+  <div class="frame"></div>
+
+  <span class="corner tl">✧</span>
+  <span class="corner tr">✧</span>
+  <span class="corner bl">✧</span>
+  <span class="corner br">✧</span>
+
+  <div class="stars" id="stars"></div>
+
+  <div class="content">
+
+    <div class="top-decoration">✦ ❋ ✦</div>
+
+    <div class="eyebrow">A WISH FOR YOU</div>
+
+    <h2>Happy New Year</h2>
+
+    <div class="year">2027</div>
+
+    <div class="line"></div>
+
+    <div class="to">DEAR</div>
+
+    <div class="recipient" id="cardRecipient">Everyone</div>
+
+    <div class="message" id="cardMessage">
+      May this beautiful new year bring you endless happiness, peaceful moments and countless reasons to smile. May every dream find its way to reality.
+    </div>
+
+    <div class="wishes">WISHING YOU A BEAUTIFUL YEAR AHEAD</div>
+
+    <div class="from">WITH WARM WISHES</div>
+
+    <div class="signature" id="cardSender">
+      Peerless / Yogesh
+    </div>
+
+    <div class="bottom-decoration">✧ ✦ ❋ ✦ ✧</div>
+
+  </div>
+</div>
+
+<div class="footer">
+  DESIGNED WITH LOVE · PEERLESS 2027
+</div>
+
+</main>
+
+<script>
+let mode = 'normal';
+
+const messages = {
+  normal:
+  "May this beautiful new year bring you endless happiness, peaceful moments and countless reasons to smile. May every dream find its way to reality.",
+
+  special:
+  "May every morning bring you a beautiful smile, every moment bring you peace, and every day remind you how special you are. May this year be filled with love, happiness and beautiful memories."
+};
+
+function setMode(value) {
+  mode = value;
+
+  document.getElementById('normalBtn')
+    .classList.toggle('active', value === 'normal');
+
+  document.getElementById('specialBtn')
+    .classList.toggle('active', value === 'special');
+
+  document.getElementById('card')
+    .classList.toggle('special', value === 'special');
+
+  updateCard();
+}
+
+function updateCard() {
+  const name =
+    document.getElementById('recipient').value.trim() || 'Everyone';
+
+  const sender =
+    document.getElementById('sender').value.trim() || 'Peerless';
+
+  document.getElementById('cardRecipient').textContent = name;
+  document.getElementById('cardSender').textContent = sender;
+  document.getElementById('cardMessage').textContent = messages[mode];
+}
+
+function createStars() {
+  const container = document.getElementById('stars');
+
+  for(let i = 0; i < 45; i++) {
+    const star = document.createElement('span');
+
+    star.className = 'star';
+    star.textContent = Math.random() > .5 ? '✦' : '·';
+
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.fontSize = (6 + Math.random() * 13) + 'px';
+    star.style.animationDelay = Math.random() * 4 + 's';
+    star.style.animationDuration = (2 + Math.random() * 3) + 's';
+
+    container.appendChild(star);
+  }
+}
+
+async function downloadCard() {
+  const button = document.querySelector('.export');
+  const card = document.getElementById('card');
+
+  if(!window.html2canvas) {
+    alert('Export library unavailable. Please check your internet.');
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'PREPARING YOUR CARD...';
+
+  try {
+    await document.fonts.ready;
+
+    const canvas = await html2canvas(card, {
+      scale: 3,
+      backgroundColor: '#071426',
+      useCORS: true,
+      logging: false
+    });
+
+    const link = document.createElement('a');
+
+    link.download = 'Peerless-New-Year-2027.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+
+  } catch(error) {
+    alert('Unable to export card. Please try again.');
+  } finally {
+    button.disabled = false;
+    button.textContent = '✧ DOWNLOAD PREMIUM CARD ✧';
+  }
+}
+
+createStars();
+updateCard();
+</script>
+
+</body>
+</html>
